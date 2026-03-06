@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo Profesional</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== ENCABEZADO SUPERIOR ===== */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    border-bottom:3px solid #f8c8dc;
+    z-index:1000;
+}
+
+header h1{
+    margin:0;
+}
+
+
+
+/* CONTENEDOR GENERAL */
+.contenedor{
+    display:flex;
+    margin-top:120px;
+}
+
+/* MENU IZQUIERDO ROSA PASTEL */
+.menu{
+    width:250px;
+    background:#f8c8dc;
+    padding:20px;
+    height:100vh;
+}
+
+.menu h2{
+    text-align:center;
+}
+
+.menu table{
+    width:100%;
+}
+
+.menu td{
+    padding:10px;
+    cursor:pointer;
+    background:white;
+    margin-bottom:10px;
+}
+
+.menu td:hover{
+    background:#ffd6e8;
+}
+
+/* AREA DE PRODUCTOS */
+.productos{
+    flex:1;
+    padding:20px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+}
+
+.producto{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.producto:hover{
+    transform:scale(1.05);
+}
+
+.producto img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+
+/* DETALLE */
+.detalle{
+    margin-top:30px;
+    display:flex;
+    gap:30px;
+}
+
+.detalle img{
+    width:300px;
+    height:300px;
+    object-fit:cover;
+    border:1px solid #ccc;
+}
+
+.caracteristicas{
+    max-width:400px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== ENCABEZADO ===== -->
+<header>
+    <h1>ESSENCES GLOW </h1>
+
+   
+</header>
+
+<div class="contenedor">
+
+    <!-- MENU IZQUIERDO -->
+    <div class="menu">
+        <h2>Menú</h2>
+        <table>
+            <tr><td onclick="mostrarCategoria('categoria1')">GLOSSES</td></tr>
+            <tr><td onclick="mostrarCategoria('categoria2')">CORRECTORES</td></tr>
+            <tr><td onclick="mostrarCategoria('categoria3')">LABIALES</td></tr>
+            <tr><td onclick="mostrarCategoria('categoria4')">BASES</td></tr>
+            <tr><td onclick="mostrarCategoria('categoria5')">RUBORES</td></tr>
+        </table>
+    </div>
+
+    <!-- AREA DERECHA -->
+    <div class="productos">
+
+        <h2>Catálogo</h2>
+
+        <div id="contenedorProductos" class="grid">
+            <!-- AQUI SE CARGAN LOS PRODUCTOS -->
+        </div>
+
+        <div id="detalleProducto" class="detalle" style="display:none;">
+            <img id="imgGrande" src="" alt="AQUI VA IMAGEN GRANDE">
+            
+            <div class="caracteristicas">
+                <h2 id="nombreGrande">AQUI VA NOMBRE DEL PRODUCTO</h2>
+                <p id="precioGrande">AQUI VA PRECIO</p>
+                <p id="descripcionGrande">
+                    AQUI VAN LAS CARACTERISTICAS DEL PRODUCTO
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* BASE DE DATOS */
+const productos = {
+    categoria1: [
+        {nombre:"AQUI VA NOMBRE 1", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 2", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 3", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 4", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 5", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 6", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 7", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 8", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+        {nombre:"AQUI VA NOMBRE 9", precio:"$000", imagen:"AQUI VA LINK IMAGEN", descripcion:"AQUI VAN CARACTERISTICAS"},
+    ],
+    categoria2: [],
+    categoria3: [],
+    categoria4: [],
+    categoria5: []
+};
+
+/* MOSTRAR CATEGORIA */
+function mostrarCategoria(cat){
+    const contenedor = document.getElementById("contenedorProductos");
+    contenedor.innerHTML = "";
+    document.getElementById("detalleProducto").style.display="none";
+
+    productos[cat].forEach(prod => {
+        contenedor.innerHTML += `
+            <div class="producto" onclick="mostrarDetalle('${prod.nombre}','${prod.precio}','${prod.imagen}','${prod.descripcion}')">
+                <img src="${prod.imagen}" alt="AQUI VA IMAGEN">
+                <h3>${prod.nombre}</h3>
+                <p>${prod.precio}</p>
+            </div>
+        `;
+    });
+}
+
+/* MOSTRAR DETALLE */
+function mostrarDetalle(nombre, precio, imagen, descripcion){
+    document.getElementById("detalleProducto").style.display="flex";
+    document.getElementById("imgGrande").src = imagen;
+    document.getElementById("nombreGrande").innerText = nombre;
+    document.getElementById("precioGrande").innerText = precio;
+    document.getElementById("descripcionGrande").innerText = descripcion;
+}
+
+</script>
+
+</body>
+</html>
